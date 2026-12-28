@@ -1,16 +1,121 @@
 <resources>
     <string name="app_name">Scrollsitter</string>
-    <string name="service_description">Scrollsitter checks YouTube\'s screen layout and your position in the Shorts list, so it can count each new Short. It does not read titles, messages, searches or passwords. Nothing leaves your phone. You can turn this off at any time.</string>
-    <string name="service_summary">Counts the YouTube Shorts you watch</string>
-    <string name="status_on">Counting is on. Open YouTube Shorts and swipe.</string>
-    <string name="status_off">Counting is off. Turn on Scrollsitter in Accessibility settings.</string>
-    <string name="open_settings">Open Accessibility settings</string>
-    <string name="reset">Reset count</string>
-    <string name="copy_report">Copy test report</string>
-    <string name="report_note">The report has layout names, list positions, your phone model, and Android and YouTube versions. It has no text from your screen.</string>
-    <string name="toast_count">Shorts: %1$d</string>
-    <plurals name="shorts_counted">
+    <string name="service_description">Scrollsitter checks YouTube\'s screen layout and your position in the Shorts list, so it can count each new Short, show today\'s count, and leave Shorts when you reach the limit you chose. It does not read titles, messages, searches or passwords. Nothing leaves your phone. You can turn this off at any time.</string>
+    <string name="service_summary">Counts Shorts and pauses at your limit</string>
+
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <plurals name="minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="shorts">
         <item quantity="one">%d Short</item>
         <item quantity="other">%d Shorts</item>
     </plurals>
+    <plurals name="shorts_today">
+        <item quantity="one">%d Short today</item>
+        <item quantity="other">%d Shorts today</item>
+    </plurals>
+
+    <string name="welcome_title">Meet Nook, your scroll sitter</string>
+    <string name="welcome_body">Nook keeps count of the YouTube Shorts you watch. When you reach the number you picked, Nook takes a nap and suggests something you\'d rather do.</string>
+    <string name="welcome_next">Get started</string>
+
+    <string name="goal_title">What would you like more time for?</string>
+    <string name="goal_body">We\'ll remind you of this when you reach your limit.</string>
+    <string-array name="goal_ideas">
+        <item>fitness</item>
+        <item>reading</item>
+        <item>a walk outside</item>
+        <item>calling a friend</item>
+        <item>cooking</item>
+        <item>music</item>
+    </string-array>
+    <string name="goal_own">Or write your own</string>
+    <string name="goal_minutes">For how long?</string>
+
+    <string name="limit_title">How many Shorts a day?</string>
+    <string name="limit_body">Pick a number that feels right. You can change it whenever you like.</string>
+    <string name="limit_label">Shorts a day</string>
+    <string name="limit_fewer">5 fewer</string>
+    <string name="limit_more">5 more</string>
+
+    <string name="disclosure_title">Before you turn on counting</string>
+    <string name="disclosure_intro">Scrollsitter uses Android\'s Accessibility permission to notice when you\'re watching YouTube Shorts. Here is exactly what that means.</string>
+    <string name="disclosure_reads_title">What it reads</string>
+    <string name="disclosure_reads">Only in the YouTube app: the names of layout parts on the screen, and your position in the Shorts list.</string>
+    <string name="disclosure_does_title">Why, and what it does</string>
+    <string name="disclosure_does">To count each new Short and show today\'s count on top of Shorts. At your limit it presses Back to leave Shorts, or Home if that doesn\'t work, then shows your goal.</string>
+    <string name="disclosure_never_title">What it never reads or saves</string>
+    <string name="disclosure_never">Video titles, searches, messages or passwords.</string>
+    <string name="disclosure_stays_title">Where your data goes</string>
+    <string name="disclosure_stays">Nowhere. Your daily counts, limit and goal stay on this phone. Scrollsitter has no internet access. You can turn counting off in Accessibility settings or uninstall at any time.</string>
+    <string name="disclosure_agree">I agree</string>
+    <string name="disclosure_not_now">Not now</string>
+
+    <string name="enable_title">Turn on Scrollsitter</string>
+    <string name="enable_steps">1. Open Accessibility settings.\n2. Find Scrollsitter. It may be under Installed apps or Downloaded apps.\n3. Turn it on, then come back here.</string>
+    <string name="enable_restricted">If Android says the setting is restricted, open Scrollsitter\'s App info, tap the three dots, and choose Allow restricted settings.</string>
+    <string name="enable_open_settings">Open Accessibility settings</string>
+    <string name="test_title">Counting is on</string>
+    <string name="test_body">Try it: open YouTube, swipe through a few Shorts, then come back to see the count.</string>
+    <string name="enable_open_youtube">Open YouTube</string>
+    <string name="enable_done">Finish</string>
+    <string name="youtube_missing">YouTube isn\'t installed or is turned off on this phone.</string>
+
+    <plurals name="count_caption">
+        <item quantity="one">of %d Short today</item>
+        <item quantity="other">of %d Shorts today</item>
+    </plurals>
+    <plurals name="count_description">
+        <item quantity="one">%1$d Short watched today. Your limit is %2$d.</item>
+        <item quantity="other">%1$d Shorts watched today. Your limit is %2$d.</item>
+    </plurals>
+    <string name="mood_cosy">Nook is settled in. Plenty of room left today.</string>
+    <string name="mood_curious">You\'re past the halfway mark for today.</string>
+    <string name="mood_drowsy">Nook is getting sleepy. Your limit is close.</string>
+    <string name="mood_asleep">Nook is napping. That\'s your limit for today.</string>
+    <string name="nook_cosy">Nook the armchair, smiling</string>
+    <string name="nook_curious">Nook the armchair, looking curious</string>
+    <string name="nook_drowsy">Nook the armchair, half asleep</string>
+    <string name="nook_asleep">Nook the armchair, asleep under a blanket</string>
+
+    <string name="streak_title">Streak</string>
+    <string name="streak_none">Stay within your limit for a day to start a streak.</string>
+    <plurals name="streak_days">
+        <item quantity="one">%d day within your limit</item>
+        <item quantity="other">%d days within your limit</item>
+    </plurals>
+    <string name="chart_title">Last 7 days</string>
+    <string name="chart_day">%1$s: %2$s</string>
+    <string name="chart_no_data">%1$s: counting was off</string>
+
+    <string name="off_title">Counting is off</string>
+    <string name="off_body">Shorts aren\'t being counted and your limit won\'t start. Turn on Scrollsitter in Accessibility settings to carry on.</string>
+    <string name="off_turn_on">Turn on counting</string>
+
+    <string name="plan_title">Limit and goal</string>
+    <string name="plan_goal">More time for</string>
+    <string name="plan_save">Save</string>
+
+    <string name="privacy_title">Privacy and permission</string>
+    <string name="privacy_permission">Scrollsitter asks for one permission: Accessibility.</string>
+    <string name="privacy_open_settings">Turn counting on or off</string>
+    <string name="copy_report">Copy test report</string>
+
+    <string name="pause_goal">%1$s for %2$s?</string>
+    <string name="pause_no_goal">Time for something else?</string>
+    <plurals name="pause_body">
+        <item quantity="one">You\'ve reached your limit of %d Short today. The rest of YouTube still works.</item>
+        <item quantity="other">You\'ve reached your limit of %d Shorts today. The rest of YouTube still works.</item>
+    </plurals>
+    <string name="pause_do_it">Do it now</string>
+    <string name="pause_extra">5 more minutes</string>
+    <string name="pause_back">Back to YouTube</string>
+    <plurals name="pause_extra_left">
+        <item quantity="one">You can take 5 more minutes %d more time today. Shorts you watch then still count, which can end your streak.</item>
+        <item quantity="other">You can take 5 more minutes %d times today. Shorts you watch then still count, which can end your streak.</item>
+    </plurals>
+    <string name="pause_extra_none">You\'ve used your extra time for today. Your count starts again at midnight.</string>
 </resources>

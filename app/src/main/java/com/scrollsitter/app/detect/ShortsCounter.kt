@@ -7,25 +7,41 @@ sealed interface ShortsState {
     data class InShorts(val page: Int?) : ShortsState
 }
 
+enum class ShortsChange {
+    NONE,
+    NEW_SHORT,
+
+    /** Shorts was reopened on a Short that is already counted. */
+    RETURNED,
+}
+
 /** Counts each position in a Shorts feed once. It never needs to know which video is showing. */
 class ShortsCounter {
     private val seenPages = mutableSetOf<Int>()
     private var lastPage: Int? = null
     private var newVisit = true
 
-    /** Returns true when [state] shows a Short that has not been counted yet. */
-    fun onState(state: ShortsState): Boolean {
+    fun onState(state: ShortsState): ShortsChange {
         if (state !is ShortsState.InShorts) {
             newVisit = true
-            return false
+            return ShortsChange.NONE
         }
-        val page = state.page ?: return false
+        val page = state.page ?: return ShortsChange.NONE
         // shortcut: a feed closed and resumed on its first Short counts that Short again, because
         // new feeds also start at 0. Upgrade if a feed identity that isn't video content turns up.
-        val resumed = page > 0 && page == lastPage
+        val resumed = newVisit && page > 0 && page == lastPage
         if (newVisit && !resumed) seenPages.clear()
         newVisit = false
         lastPage = page
-        return seenPages.add(page)
+        return when {
+            seenPages.add(page) -> ShortsChange.NEW_SHORT
+            resumed -> ShortsChange.RETURNED
+            else -> ShortsChange.NONE
+        }
+    }
+
+    /** For a Short that was stopped before it could be watched. */
+    fun uncountLast() {
+        seenPages.remove(lastPage)
     }
 }

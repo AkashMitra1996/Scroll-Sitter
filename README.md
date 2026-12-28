@@ -2,7 +2,10 @@
 
 Android app that helps people watch fewer short videos.
 
-**Status: counting prototype.** It only counts YouTube Shorts. The count is kept in memory.
+It counts YouTube Shorts, shows the count while you watch, pauses at the daily limit you pick, and
+suggests your own goal instead. Everything stays on the phone: the app has no internet permission.
+
+**Status:** core features and setup are built. Billing and the Play Store material come next.
 
 ## Run it
 
@@ -12,27 +15,38 @@ Open the folder in Android Studio, connect a phone and press Run, or:
 gradlew.bat installDebug
 ```
 
-Then tap **Open Accessibility settings** and turn on Scrollsitter. If Android says the setting is
+Then follow the setup screens. If Android says the setting is
 restricted (Android 13+, APK opened from a file), open App info > ⋮ > **Allow restricted settings**.
+
+## Tests
+
+```
+gradlew.bat testDebugUnitTest lintDebug
+```
+
+Pictures of each screen are saved to `app/build/screens`.
 
 ## Phone test
 
-Tap **Reset count** before each check. A small message shows the new count each time one is added.
+Set the limit to 5 first.
 
 | # | Do this | Expected |
 |---|---|---|
-| 1 | Open Shorts, swipe through 10 videos in total | 10 |
-| 2 | Pause and resume, let one loop twice | +0 |
-| 3 | On the **first** Short, open, scroll and close comments | +0 |
-| 4 | On a later Short, do the same | +0 |
-| 5 | Drag halfway to the next Short and let go so it snaps back | +0 |
-| 6 | Swipe back to the previous Short | +0 |
-| 7 | Switch to another app and return to the same Short | +0 |
-| 8 | Scroll YouTube Home and play a normal video, also full screen | +0 |
-| 9 | Open a single Short from Home or search | +1 |
-| 10 | Swipe quickly through 10 | 10, or close |
+| 1 | Go through setup from a fresh install | Disclosure shows before Accessibility settings; the test count goes up |
+| 2 | Watch 5 Shorts | Bubble shows 1 to 5, only in Shorts |
+| 3 | Open Recents, another app, then YouTube Home while the bubble is up | Bubble goes away within a second |
+| 4 | Swipe to the 6th Short | Shorts closes, pause screen shows your goal, count stays 5 |
+| 5 | Tap **Back to YouTube**, play a normal video | Works as usual |
+| 6 | Open Shorts again | Pauses again |
+| 7 | Tap **5 more minutes**, reopen Shorts | Counts on past 5; pauses at the next new Short after 5 minutes |
+| 8 | Use it a second time, then reach the pause again | The button is gone |
+| 9 | Reach the limit with comments open, and from a Short opened in search | Shorts still closes |
+| 10 | Restart the phone | Count kept, counting still on |
+| 11 | Change the time zone or date past midnight | Today starts at 0, yesterday stays in the chart |
+| 12 | Turn the service off, open Scrollsitter | "Counting is off" card |
+| 13 | TalkBack, largest text, dark mode | Everything readable and reachable |
 
-If anything is wrong, tap **Copy test report** straight after the failed check.
+If detection goes wrong, open **Privacy and permission > Copy test report** (debug builds only).
 
 ## Fixing detection
 

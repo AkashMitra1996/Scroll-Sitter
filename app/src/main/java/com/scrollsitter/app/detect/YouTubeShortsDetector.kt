@@ -7,7 +7,7 @@ import com.scrollsitter.app.detect.DetectionRules.YouTube
 class YouTubeShortsDetector : ShortsDetector {
     override val packageName = YouTube.PACKAGE
 
-    override fun detect(event: AccessibilityEvent, root: AccessibilityNodeInfo): ShortsState {
+    override fun detect(event: AccessibilityEvent?, root: AccessibilityNodeInfo): ShortsState {
         val pager = root.findAccessibilityNodeInfosByViewId(YouTube.SHORTS_PAGER_ID)
             .orEmpty()
             .firstOrNull { it.refresh() && it.isVisibleToUser }
@@ -15,8 +15,8 @@ class YouTubeShortsDetector : ShortsDetector {
         return ShortsState.InShorts(pageFromScroll(event) ?: pageFromTree(pager))
     }
 
-    private fun pageFromScroll(event: AccessibilityEvent): Int? {
-        if (event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return null
+    private fun pageFromScroll(event: AccessibilityEvent?): Int? {
+        if (event?.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return null
         if (event.source?.viewIdResourceName != YouTube.SHORTS_PAGER_ID) return null
         return event.fromIndex.takeIf { it >= 0 && it == event.toIndex }
     }

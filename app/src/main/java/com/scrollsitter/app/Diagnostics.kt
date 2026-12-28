@@ -4,6 +4,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import com.scrollsitter.app.detect.ShortsChange
 import com.scrollsitter.app.detect.ShortsState
 
 /**
@@ -17,13 +18,13 @@ object Diagnostics {
     private var layout = ""
     private var layoutAt = 0L
 
-    fun record(event: AccessibilityEvent, root: AccessibilityNodeInfo, state: ShortsState, counted: Boolean) {
+    fun record(event: AccessibilityEvent, root: AccessibilityNodeInfo, state: ShortsState, change: ShortsChange) {
         val scrolled = event.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED
         val line = buildString {
             append(AccessibilityEvent.eventTypeToString(event.eventType))
             if (scrolled) append(" ${event.source?.viewIdResourceName} ${event.fromIndex}..${event.toIndex}")
             append(" -> $state")
-            if (counted) append(" COUNTED")
+            if (change != ShortsChange.NONE) append(" $change")
         }
         if (line != lines.lastOrNull()) lines.addLast(line)
         if (lines.size > MAX_LINES) lines.removeFirst()
@@ -37,7 +38,7 @@ object Diagnostics {
 
     fun report(youTubeVersion: String?) = buildString {
         appendLine("Scrollsitter ${BuildConfig.VERSION_NAME}, Android ${Build.VERSION.RELEASE}, ${Build.MODEL}")
-        appendLine("YouTube $youTubeVersion, count ${WatchState.count.value}")
+        appendLine("YouTube $youTubeVersion")
         appendLine("--- events")
         lines.forEach { appendLine(it) }
         appendLine("--- layout at last scroll")

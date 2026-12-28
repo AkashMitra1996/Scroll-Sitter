@@ -1,0 +1,13 @@
+<!-- Nook, simplified, inside the 66dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#7A4B2E" android:pathData="M38,72h5v8h-5zM65,72h5v8h-5z" />
+    <path android:fillColor="#F4B93A" android:pathData="M50,28h8a16,16 0 0 1 16,16v28h-40v-28a16,16 0 0 1 16,-16z" />
+    <path android:fillColor="#FFD270" android:pathData="M36,62h36v9h-36z" />
+    <path android:fillColor="#D99620" android:pathData="M34,69h40v7h-40z" />
+    <path android:fillColor="#F4B93A" android:pathData="M34,54a5.5,5.5 0 0 1 5.5,5.5v17h-11v-17a5.5,5.5 0 0 1 5.5,-5.5zM74,54a5.5,5.5 0 0 1 5.5,5.5v17h-11v-17a5.5,5.5 0 0 1 5.5,-5.5z" />
+    <path android:strokeColor="#1B2745" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M44,46q3,-5 6,0M58,46q3,-5 6,0M50,52q4,5 8,0" />
+</vector>

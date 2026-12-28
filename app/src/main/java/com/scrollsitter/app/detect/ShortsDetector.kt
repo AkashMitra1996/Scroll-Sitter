@@ -7,5 +7,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 interface ShortsDetector {
     val packageName: String
 
-    fun detect(event: AccessibilityEvent, root: AccessibilityNodeInfo): ShortsState
+    /** [event] is null when checking the screen outside an event. */
+    fun detect(event: AccessibilityEvent?, root: AccessibilityNodeInfo): ShortsState
 }

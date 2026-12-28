@@ -10,7 +10,7 @@ class ShortsCounterTest {
 
     private fun count(vararg states: ShortsState): Int {
         val counter = ShortsCounter()
-        return states.count { counter.onState(it) }
+        return states.count { counter.onState(it) == ShortsChange.NEW_SHORT }
     }
 
     @Test fun `normal YouTube screens are not counted`() = assertEquals(0, count(left, left))
@@ -40,4 +40,19 @@ class ShortsCounterTest {
 
     @Test fun `returning mid-swipe still recognises the same place`() =
         assertEquals(2, count(page(0), page(1), left, swiping, page(1)))
+
+    @Test fun `coming back to the same Short is reported without counting it`() {
+        val counter = ShortsCounter()
+        listOf(page(0), page(1), left).forEach(counter::onState)
+        assertEquals(ShortsChange.RETURNED, counter.onState(page(1)))
+        assertEquals(ShortsChange.NONE, counter.onState(page(1)))
+    }
+
+    @Test fun `a Short stopped by the limit counts when it is finally watched`() {
+        val counter = ShortsCounter()
+        listOf(page(0), page(1)).forEach(counter::onState)
+        counter.uncountLast()
+        counter.onState(left)
+        assertEquals(ShortsChange.NEW_SHORT, counter.onState(page(1)))
+    }
 }
