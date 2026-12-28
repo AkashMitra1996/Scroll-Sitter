@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Scrollsitter</string>
+    <string name="service_description">Scrollsitter checks YouTube\'s screen layout and your position in the Shorts list, so it can count each new Short. It does not read titles, messages, searches or passwords. Nothing leaves your phone. You can turn this off at any time.</string>
+    <string name="service_summary">Counts the YouTube Shorts you watch</string>
+    <string name="status_on">Counting is on. Open YouTube Shorts and swipe.</string>
+    <string name="status_off">Counting is off. Turn on Scrollsitter in Accessibility settings.</string>
+    <string name="open_settings">Open Accessibility settings</string>
+    <string name="reset">Reset count</string>
+    <string name="copy_report">Copy test report</string>
+    <string name="report_note">The report has layout names, list positions, your phone model, and Android and YouTube versions. It has no text from your screen.</string>
+    <string name="toast_count">Shorts: %1$d</string>
+    <plurals name="shorts_counted">
+        <item quantity="one">%d Short</item>
+        <item quantity="other">%d Shorts</item>
+    </plurals>
+</resources>
